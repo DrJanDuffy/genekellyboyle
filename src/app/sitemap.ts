@@ -4,8 +4,6 @@ import { posts } from "@/config/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const lastModified = new Date();
-
   type Entry = {
     path: string;
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -35,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...routes, ...postRoutes].map((route) => ({
     url: `${base}${route.path === "/" ? "" : route.path}`,
-    lastModified: route.lastModified ?? lastModified,
+    lastModified: route.lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
